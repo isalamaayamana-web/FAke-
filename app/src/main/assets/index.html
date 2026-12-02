@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OMAR-SEC // Fake Hacking Screens</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;800&display=swap');
+
+  :root {
+    --g: #00ff41;
+    --gd: #00b32d;
+    --bg: #030303;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--g);
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Matrix background */
+  #matrix {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.12;
+  }
+
+  /* ===== TOP BAR ===== */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 60px;
+    background: rgba(0,8,0,0.92);
+    border-bottom: 1px solid #00ff4122;
+    display: flex;
+    align-items: center;
+    padding: 0 28px;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+
+  .logo {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 14px var(--g);
+  }
+
+  .logo span { color: #fff; opacity: 0.7; font-weight: 600; }
+
+  .top-status {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--gd);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot {
+    width: 8px; height: 8px;
+    background: var(--g);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--g);
+    animation: blink 1.8s infinite;
+  }
+
+  @keyframes blink {
+    0%,100% { opacity:1; }
+    50% { opacity:0.35; }
+  }
+
+  /* ===== LAYOUT ===== */
+  .layout {
+    display: flex;
+    min-height: 100vh;
+    padding-top: 60px;
+    position: relative;
+    z-index: 10;
+  }
+
+  /* ===== SIDEBAR PROFILE ===== */
+  .sidebar {
+    width: 300px;
+    background: rgba(0,12,0,0.88);
+    border-right: 1px solid #00ff4122;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: sticky;
+    top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+  }
+
+  .avatar-wrap {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 2px solid var(--g);
+    overflow: hidden;
+    box-shadow: 0 0 28px rgba(0,255,65,0.35);
+    background: #000;
+  }
+
+  .avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .dev-name {
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .dev-role {
+    text-align: center;
+    font-size: 12px;
+    color: var(--gd);
+    margin-top: -6px;
+  }
+
+  .dev-bio {
+    font-size: 12px;
+    line-height: 1.55;
+    color: #00a028;
+    text-align: center;
+  }
+
+  .social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px;
+    background: rgba(0,35,0,0.6);
+    border: 1px solid var(--g);
+    border-radius: 5px;
+    color: var(--g);
+    text-decoration: none;
+    font-size: 13px;
+    transition: all 0.2s;
+  }
+
+  .social-btn:hover {
+    background: rgba(0,70,0,0.5);
+    box-shadow: 0 0 16px rgba(0,255,65,0.25);
+  }
+
+  .legal-box {
+    margin-top: auto;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #008020;
+    border-top: 1px solid #003000;
+    padding-top: 14px;
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .content {
+    flex: 1;
+    padding: 30px 36px 80px;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+    color: var(--gd);
+  }
+
+  /* Scene Cards Grid */
+  .scenes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .scene-card {
+    background: rgba(0,18,0,0.75);
+    border: 1px solid #00ff4125;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+
+  .scene-card:hover {
+    border-color: var(--g);
+    box-shadow: 0 0 22px rgba(0,255,65,0.18);
+    transform: translateY(-4px);
+  }
+
+  .scene-preview {
+    height: 110px;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    border-bottom: 1px solid #00ff4120;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scene-preview::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.7));
+  }
+
+  .scene-info {
+    padding: 14px 16px;
+  }
+
+  .scene-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .scene-desc {
+    font-size: 11px;
+    color: var(--gd);
+    line-height: 1.4;
+  }
+
+  .scene-tags {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .tag {
+    font-size: 10px;
+    padding: 3px 7px;
+    background: rgba(0,40,0,0.7);
+    border-radius: 3px;
+    color: var(--gd);
+  }
+
+  .launch-btn {
+    margin-top: 12px;
+    width: 100%;
+    padding: 8px;
+    background: transparent;
+    border: 1px solid var(--g);
+    color: var(--g);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+
+  .launch-btn:hover {
+    background: rgba(0,255,65,0.12);
+  }
+
+  /* Fullscreen Scene Overlay */
+  .scene-overlay {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 200;
+    display: none;
+    flex-direction: column;
+  }
+
+  .scene-overlay.active {
+    display: flex;
+  }
+
+  .overlay-header {
+    height: 42px;
+    background: #0a0a0a;
+    border-bottom: 1px solid #111;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+
+  .overlay-header .close-btn {
+    margin-left: auto;
+    background: none;
+    border: 1px solid #333;
+    color: #aaa;
+    padding: 4px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    border-radius: 3px;
+  }
+
+  .overlay-header .close-btn:hover {
+    border-color: #f44;
+    color: #f44;
+  }
+
+  .overlay-body {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Individual scene styles */
+  .term-screen {
+    width: 100%;
+    height: 100%;
+    padding: 24px;
+    font-size: 14px;
+    line-height: 1.55;
+    overflow-y: auto;
+    white-space: pre-wrap;
+  }
+
+  .matrix-full {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Promo bar */
+  .promo {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 40px;
+    background: rgba(0,10,0,0.95);
+    border-top: 1px solid #00ff4122;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    font-size: 13px;
+    z-index: 90;
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 8px;
+    height: 14px;
+    background: var(--g);
+    margin-left: 3px;
+    animation: blink 0.7s infinite;
+    vertical-align: middle;
+  }
+
+  @media (max-width: 900px) {
+    .layout { flex-direction: column; }
+    .sidebar {
+      width: 100%;
+      height: auto;
+      position: relative;
+      top: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="logo">OMAR-SEC <span>// GHOST</span></div>
+  <div class="top-status">
+    <span class="dot"></span>
+    ONLINE • FAKE SCREENS ONLY
+  </div>
+</div>
+
+<div class="layout">
+  <!-- SIDEBAR PROFILE -->
+  <aside class="sidebar">
+    <div class="avatar-wrap">
+      <!-- তোমার প্রোফাইল পিকচার -->
+      <img src="profile.png" alt="Developer Omar" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'font-size:70px;display:flex;align-items:center;justify-content:center;height:100%\'>🎭</div>'">
+    </div>
+
+    <div>
+      <div class="dev-name">OMAR</div>
+      <div class="dev-role">Cybersecurity • Content Creator</div>
+    </div>
+
+    <div class="dev-bio">
+      Fake hacking screens for content, videos & pranks.<br>
+      All fictional. No real systems touched.
+    </div>
+
+    <div class="social-links">
+      <a href="https://www.tiktok.com/@uwsomor7" target="_blank" class="social-btn">
+        ♪ TikTok @uwsomor7
+      </a>
+      <a href="https://www.facebook.com/share/1HhgAPwovu/" target="_blank" class="social-btn">
+        f Facebook
+      </a>
+    </div>
+
+    <div class="legal-box">
+      ⚠ This site is 100% fictional.<br>
+      No real hacking, no network calls, no exploits.<br>
+      Made for educational demos, videos & fun.
+    </div>
+  </aside>
+
+  <!-- MAIN SCENES -->
+  <main class="content">
+    <div class="section-title">SELECT A SCENE ▸</div>
+
+    <div class="scenes-grid">
+
+      <!-- 1 -->
+      <div class="scene-card" onclick="openScene('hacker-typer')">
+        <div class="scene-preview">⌨️</div>
+        <div class="scene-info">
+          <div class="scene-title">Hacker Typer</div>
+          <div class="scene-desc">Press any key → fake code streams. Classic movie hacker look.</div>
+          <div class="scene-tags"><span class="tag">FLAGSHIP</span><span class="tag">TERMINAL</span></div>
+          <button class="launch-btn">LAUNCH ▸</button>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="scene-card" onclick="openScene('nexus')">
+        <div class="scene-preview">🖥️</div>
+        <div class="scene-info">
+          <div class="scene-title">Nexus Blacksite</div>
+          <div class="scene-desc">Full cyber-ops HUD with scans, traces & classified feel.</div>
+          <div class="scene-tags"><span class="tag">SERIOUS</span><span class="tag">HUD</span></div>
+          <button class="launch-btn">LAUNCH ▸</button>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="scene-card" onclick="openScene('matrix')">
+        <div class="scene-preview">🌧️</div>
+        <div class="scene-info">
+          <div class="scene-title">Matrix Rain</div>
+          <div class="scene-desc">Fullscreen digital rain. Pure cinematic atmosphere.</div>
+          <div class="scene-tags"><span class="tag">AMBIENT</span><span class="tag">ICONIC</span></div>
+          <button class="launch-btn">LAUNCH ▸</button>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="scene-card" onclick="openScene('nmap')">
+        <div class="scene-preview">📡</div>
+        <div class="scene-info">
+          <div class="scene-title">Nmap Live Scan</div>
+          <div class="scene-desc">Fake network reconnaissance with progress & results.</div>
+          <div class="scene-tags"><span class="tag">RECON</span><span class="tag">TERMINAL</span></div>
+          <button class="launch-btn">LAUNCH ▸</button>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="scene-card" onclick="openScene('root')">
+        <div class="scene-preview">🔓</div>
+        <div class="scene-info">
+          <div class="scene-title">Root Access</div>
+          <div class="scene-desc">Privilege escalation simulation. “Root shell obtained”.</div>
+          <div class="scene-tags"><span class="tag">PRIV ESC</span></div>
+          <button class="launch-btn">LAUNCH ▸</button>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="scene-card" onclick="openScene('logs')">
+        <div class="scene-preview">📜</div>
+        <div class="scene-info">
+          <div class="scene-title">Live Auth Logs</div>
+          <div class="scene-desc">Scrolling failed/accepted SSH & sudo logs.</div>
+          <div class="scene-tags"><span class="tag">MONITOR</span></div>
+          <button class="launch-btn">LAUNCH ▸</button>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="scene-card" onclick="openScene('breach')">
+        <div class="scene-preview">🚨</div>
+        <div class="scene-info">
+          <div class="scene-title">Breach Response</div>
+          <div class="scene-desc">Red alert → containment timeline style board.</div>
+          <div class="scene-tags"><span class="tag">SOC</span><span class="tag">ALERT</span></div>
+          <button class="launch-btn">LAUNCH ▸</button>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="scene-card" onclick="openScene('decrypt')">
+        <div class="scene-preview">🔐</div>
+        <div class="scene-info">
+          <div class="scene-title">Decryption Lab</div>
+          <div class="scene-desc">Hex, cipher fragments & matrix reconstruction feel.</div>
+          <div class="scene-tags"><span class="tag">FORENSIC</span></div>
+          <button class="launch-btn">LAUNCH ▸</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- PROMO -->
+<div class="promo">
+  <span id="promo"></span><span class="cursor"></span>
+</div>
+
+<!-- OVERLAY FOR SCENES -->
+<div class="scene-overlay" id="overlay">
+  <div class="overlay-header">
+    <span id="overlay-title">SCENE</span>
+    <button class="close-btn" onclick="closeScene()">✕ CLOSE</button>
+  </div>
+  <div class="overlay-body" id="overlay-body"></div>
+</div>
+
+<script>
+  // Matrix background
+  const canvas = document.getElementById('matrix');
+  const ctx = canvas.getContext('2d');
+  let w, h, cols, drops;
+  function resize() {
+    w = canvas.width = innerWidth;
+    h = canvas.height = innerHeight;
+    cols = Math.floor(w / 16);
+    drops = Array(cols).fill(1);
+  }
+  resize();
+  const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン#$%&*';
+  function draw() {
+    ctx.fillStyle = 'rgba(0,0,0,0.045)';
+    ctx.fillRect(0,0,w,h);
+    ctx.fillStyle = '#00ff41';
+    ctx.font = '14px JetBrains Mono';
+    for (let i=0;i<drops.length;i++) {
+      ctx.fillText(chars[Math.floor(Math.random()*chars.length)], i*16, drops[i]*16);
+      if (drops[i]*16 > h && Math.random()>0.975) drops[i]=0;
+      drops[i]++;
+    }
+  }
+  setInterval(draw, 33);
+  addEventListener('resize', resize);
+
+  // Promo typing
+  const msgs = [
+    'Follow @uwsomor7 on TikTok for more • Fake screens • Linux tips • Ethical content',
+    'Developer Omar • TikTok @uwsomor7 • Facebook linked • Stay curious. Stay secure.',
+    'All scenes are 100% fictional • No real systems • Made for videos & demos'
+  ];
+  let mi=0, ci=0, del=false;
+  const promo = document.getElementById('promo');
+  function type() {
+    const m = msgs[mi];
+    if (!del) {
+      promo.textContent = m.slice(0,++ci);
+      if (ci===m.length) { del=true; setTimeout(type,2600); return; }
+    } else {
+      promo.textContent = m.slice(0,--ci);
+      if (ci===0) { del=false; mi=(mi+1)%msgs.length; }
+    }
+    setTimeout(type, del?22:42);
+  }
+  type();
+
+  // Scene launcher
+  const overlay = document.getElementById('overlay');
+  const overlayBody = document.getElementById('overlay-body');
+  const overlayTitle = document.getElementById('overlay-title');
+
+  const scenes = {
+    'hacker-typer': {
+      title: 'HACKER TYPER',
+      html: `<div class="term-screen" id="typer" style="color:#00ff41"></div>`,
+      init: () => {
+        const el = document.getElementById('typer');
+        const code = `root@omar-sec:~# nmap -sS -sV -O -T4 10.13.37.0/24
+Starting Nmap 7.94 ( https://nmap.org )
+Nmap scan report for 10.13.37.15
+Host is up (0.012s latency).
+PORT     STATE  SERVICE    VERSION
+22/tcp   open   ssh        OpenSSH 8.9p1
+80/tcp   open   http       Apache httpd 2.4.54
+443/tcp  open   ssl/http   Apache httpd 2.4.54
+3306/tcp open   mysql      MySQL 8.0.35
+OS details: Linux 5.15 - 6.2
+
+root@omar-sec:~# cat /etc/shadow | head
+root:$6$rounds=656000$...:19000:0:99999:7:::
+omar:$6$rounds=656000$...:19000:0:99999:7:::
+
+root@omar-sec:~# python3 -c "import socket; print('Connection established')"
+Connection established
+
+root@omar-sec:~# whoami
+root
+
+# Keep typing any key...
+`;
+        let i=0;
+        document.onkeydown = (e) => {
+          e.preventDefault();
+          el.textContent += code[i % code.length];
+          i++;
+          el.scrollTop = el.scrollHeight;
+        };
+      }
+    },
+    'nexus': {
+      title: 'NEXUS BLACKSITE',
+      html: `<div class="term-screen">
+<span style="color:#00ff88">[ NEXUS BLACKSITE • CLASSIFIED ]</span>
+
+STATUS          : ONLINE
+OPERATOR        : OMAR
+CLEARANCE       : LEVEL 4
+UPLINK          : SECURE
+
+> net_scan --target 10.13.37.0/24 --stealth
+[████████████████████░░░░] 78%
+Hosts discovered: 4
+Open ports flagged: 12
+Anomalies: 1 (possible C2)
+
+> trace_route 185.199.108.133
+1  192.168.1.1     1.2ms
+2  10.0.0.1        8.4ms
+3  185.199.108.133 42ms
+
+> decrypt_payload sample.bin
+Entropy: 7.94 • Possible AES-256
+Key candidates: 3
+
+<span style="color:#00ff41">[ SYSTEM READY ]</span>
+</div>`
+    },
+    'matrix': {
+      title: 'MATRIX RAIN',
+      html: `<canvas class="matrix-full" id="mfull"></canvas>`,
+      init: () => {
+        const c = document.getElementById('mfull');
+        const x = c.getContext('2d');
+        c.width = innerWidth; c.height = innerHeight-42;
+        const col = Math.floor(c.width/18);
+        const d = Array(col).fill(1);
+        const ch = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+        setInterval(() => {
+          x.fillStyle='rgba(0,0,0,0.05)';
+          x.fillRect(0,0,c.width,c.height);
+          x.fillStyle='#00ff41';
+          x.font='16px monospace';
+          for(let i=0;i<d.length;i++){
+            x.fillText(ch[Math.floor(Math.random()*ch.length)],i*18,d[i]*18);
+            if(d[i]*18>c.height && Math.random()>0.975)d[i]=0;
+            d[i]++;
+          }
+        },30);
+      }
+    },
+    'nmap': {
+      title: 'NMAP LIVE SCAN',
+      html: `<div class="term-screen" id="nmap-out"></div>`,
+      init: () => {
+        const el = document.getElementById('nmap-out');
+        const lines = [
+          'root@omar-sec:~# nmap -sS -sV -O -T4 10.13.37.0/24',
+          'Starting Nmap 7.94 ( https://nmap.org ) at 2026-08-21 17:30',
+          'Initiating SYN Stealth Scan...',
+          'Scanning 256 hosts...',
+          'Discovered open port 22/tcp on 10.13.37.15',
+          'Discovered open port 80/tcp on 10.13.37.15',
+          'Discovered open port 443/tcp on 10.13.37.15',
+          'Discovered open port 3306/tcp on 10.13.37.15',
+          'Completed SYN Stealth Scan at 17:31',
+          'Nmap scan report for 10.13.37.15',
+          'Host is up (0.014s latency).',
+          'PORT     STATE SERVICE  VERSION',
+          '22/tcp   open  ssh      OpenSSH 8.9p1 Ubuntu',
+          '80/tcp   open  http     Apache httpd 2.4.54',
+          '443/tcp  open  ssl/http Apache httpd 2.4.54',
+          '3306/tcp open  mysql    MySQL 8.0.35',
+          'OS: Linux 5.15 - 6.2',
+          'Nmap done: 256 IP addresses (4 hosts up) scanned in 48.21 seconds',
+          'root@omar-sec:~# _'
+        ];
+        let i=0;
+        const t = setInterval(() => {
+          if(i>=lines.length){clearInterval(t);return;}
+          el.textContent += lines[i]+'\n';
+          el.scrollTop = el.scrollHeight;
+          i++;
+        },400);
+      }
+    },
+    'root': {
+      title: 'ROOT ACCESS',
+      html: `<div class="term-screen">
+root@omar-sec:~# ./priv_esc_check
+
+[*] Current user : omar (uid=1000)
+[*] Checking sudo version...
+[+] sudo 1.9.x vulnerable to local privilege escalation
+[*] Preparing payload...
+[+] Payload deployed
+[+] Escalation successful
+
+<span style="color:#00ff88;font-size:18px">ROOT ACCESS GRANTED</span>
+
+uid=0(root) gid=0(root) groups=0(root)
+root@omar-sec:~# whoami
+root
+root@omar-sec:~# id
+uid=0(root) gid=0(root) groups=0(root)
+root@omar-sec:~# _
+</div>`
+    },
+    'logs': {
+      title: 'LIVE AUTH LOGS',
+      html: `<div class="term-screen" id="log-out"></div>`,
+      init: () => {
+        const el = document.getElementById('log-out');
+        const logs = [
+          'Aug 21 17:28:11 omar-sec sshd[8821]: Failed password for invalid user admin from 203.0.113.44',
+          'Aug 21 17:28:19 omar-sec sshd[8825]: Accepted publickey for omar from 192.168.1.45',
+          'Aug 21 17:29:02 omar-sec sudo: omar : TTY=pts/0 ; USER=root ; COMMAND=/bin/bash',
+          'Aug 21 17:29:44 omar-sec kernel: [UFW BLOCK] IN=eth0 SRC=45.33.32.156 DPT=22',
+          'Aug 21 17:30:15 omar-sec systemd[1]: Started Session 104 of user omar',
+          'Aug 21 17:30:58 omar-sec CRON[9102]: (root) CMD (/opt/audit/daily.sh)',
+          'Aug 21 17:31:22 omar-sec sshd[9210]: Failed password for root from 185.199.108.133',
+          'Aug 21 17:32:05 omar-sec omar-sec: [OK] Nightly scan finished – 0 critical'
+        ];
+        let i=0;
+        setInterval(() => {
+          el.textContent += logs[i%logs.length] + '\n';
+          el.scrollTop = el.scrollHeight;
+          i++;
+        },1800);
+      }
+    },
+    'breach': {
+      title: 'BREACH RESPONSE',
+      html: `<div class="term-screen">
+<span style="color:#ff3333">⚠ CRITICAL ALERT — POSSIBLE BREACH DETECTED</span>
+
+TIME DETECTED   : 17:33:12 UTC
+SOURCE IP       : 185.199.108.133
+TARGET          : 10.13.37.15:22
+SEVERITY        : HIGH
+
+[ CONTAINMENT TIMELINE ]
+17:33:12  Alert raised
+17:33:18  Firewall rule pushed
+17:33:25  Session terminated
+17:33:40  IOC collected
+17:34:02  Status → CONTAINED
+
+<span style="color:#00ff88">[ ALL CLEAR — MONITORING ]</span>
+</div>`
+    },
+    'decrypt': {
+      title: 'DECRYPTION LAB',
+      html: `<div class="term-screen">
+[ DECRYPTION WORKBENCH ]
+
+Sample        : payload_0x4f.bin
+Size          : 4096 bytes
+Entropy       : 7.91 (high)
+Detected      : Possible AES-256-CBC
+
+Hex dump (first 64 bytes):
+0000  4f 8a 2c 91 e3 7b 00 1f  a4 d2 55 89 3c 6e 12 0b
+0010  7f c4 29 5a 81 36 ee 0d  94 2b 67 1c 50 8f 3a d5
+
+Attempting key recovery...
+[████████████░░░░░░░░] 61%
+
+Candidate keys found: 2
+Status: Analysis in progress...
+
+root@omar-sec:~/lab# _
+</div>`
+    }
+  };
+
+  function openScene(id) {
+    const s = scenes[id];
+    if (!s) return;
+    overlayTitle.textContent = s.title;
+    overlayBody.innerHTML = s.html;
+    overlay.classList.add('active');
+    if (s.init) setTimeout(s.init, 50);
+  }
+
+  function closeScene() {
+    overlay.classList.remove('active');
+    overlayBody.innerHTML = '';
+    document.onkeydown = null;
+  }
+</script>
+</body>
+</html>
