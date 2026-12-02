@@ -21,7 +21,7 @@ class MainActivity : Activity() {
             )
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = false
-            settings.allowFileAccess = false
+            settings.allowFileAccess = true
             settings.allowContentAccess = false
             settings.javaScriptCanOpenWindowsAutomatically = false
             webViewClient = WebViewClient()
